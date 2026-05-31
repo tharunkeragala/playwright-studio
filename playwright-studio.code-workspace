@@ -1,0 +1,73 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "settings": {
+    "editor.fontSize": 14,
+    "editor.fontFamily": "'DM Mono', 'Cascadia Code', Consolas, monospace",
+    "editor.tabSize": 2,
+    "editor.formatOnSave": true,
+    "editor.bracketPairColorization.enabled": true,
+    "workbench.colorTheme": "Default Dark+",
+    "files.associations": {
+      "*.js": "javascript"
+    }
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Backend (Node)",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/backend/server.js",
+        "cwd": "${workspaceFolder}/backend",
+        "envFile": "${workspaceFolder}/backend/.env",
+        "console": "integratedTerminal",
+        "restart": true
+      }
+    ],
+    "compounds": [
+      {
+        "name": "Full Stack",
+        "configurations": ["Backend (Node)"]
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Install Backend",
+        "type": "shell",
+        "command": "npm install",
+        "options": { "cwd": "${workspaceFolder}/backend" }
+      },
+      {
+        "label": "Install Frontend",
+        "type": "shell",
+        "command": "npm install",
+        "options": { "cwd": "${workspaceFolder}/frontend" }
+      },
+      {
+        "label": "Start Backend",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder}/backend" },
+        "isBackground": true
+      },
+      {
+        "label": "Start Frontend",
+        "type": "shell",
+        "command": "npm start",
+        "options": { "cwd": "${workspaceFolder}/frontend" },
+        "isBackground": true
+      },
+      {
+        "label": "Start All",
+        "dependsOn": ["Start Backend", "Start Frontend"],
+        "dependsOrder": "parallel"
+      }
+    ]
+  }
+}
